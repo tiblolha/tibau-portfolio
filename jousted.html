@@ -20,33 +20,129 @@
   </nav>
 </header>
 <main>
-<section class="page-hero">
-  <div class="eyebrow">Project</div>
-  <h1>Jousted or Jouster</h1>
-  <p class="lead">Jouster or Jousted is a group project where 2-4 players battle against each other and try to be the last one standing.</p>
-</section>
-<section class="container">
-  <div class="project-detail">
+<section class="project-container">
+  <!-- Header -->
+  <div class="project-header">
+    <div class="eyebrow">Project</div>
+    <h1>Jousted or Jouster</h1>
+    <div class="project-theme">Controller-based local multiplayer battle game</div>
+  </div>
 
-    <div class="project-images">
-      <img class="project-detail-image" src="images/JousterOrJousted.webp" alt="Jousted or Jouster">
-      <img class="project-detail-image" src="images/JousterOrJousted2.webp" alt="Jousted or Jouster gameplay">
-      <img class="project-detail-image" src="images/JousterOrJousted3.webp" alt="Jousted or Jouster gameplay">
+  <!-- Main Content: Introduction + Gallery -->
+  <div class="project-main">
+    <div class="project-introduction">
+      <h2>About the Project</h2>
+      <p>Jousted or Jouster is a group project where 2-4 players battle against each other in a fast-paced arena combat game, trying to be the last one standing. The game is designed exclusively for controller input, with keyboard and mouse not supported.</p>
+      <p>Built as a collaborative effort focusing on multiplayer gameplay, responsive controls, and engaging visual and audio feedback.</p>
     </div>
 
-    <div class="prose">
-      <h2>About the project</h2>
-      <p>This is a controller-only game. Keyboard and mouse are not supported.</p>
-      <p><b>Key Contributions</b>:</p>
-      <ul><li>Local multiplayer setup</li><li>Movement system</li><li>UI</li><li>Sounds and particle effects</li></ul>
-      <p><b>Colleagues</b>:</p>
-      <ul><li>Wannes François</li><li>Senne lenearts</li><li>Berten</li></ul>
-      <a class="btn" href="projects.html">← Back to projects</a>
+    <div class="project-gallery-section">
+      <div class="project-gallery">
+        <button class="gallery-nav-btn prev-btn" aria-label="Previous image">←</button>
+        <div class="gallery-container">
+          <img src="images/JousterOrJousted.webp" alt="Jousted or Jouster" class="gallery-image active">
+          <img src="images/JousterOrJousted2.webp" alt="Jousted or Jouster gameplay" class="gallery-image next">
+          <img src="images/JousterOrJousted3.webp" alt="Jousted or Jouster gameplay" class="gallery-image">
+        </div>
+        <button class="gallery-nav-btn next-btn" aria-label="Next image">→</button>
+      </div>
+      <div class="gallery-counter">1 / 3</div>
     </div>
+  </div>
+
+  <!-- Key Contributions -->
+  <div class="project-contributions">
+    <h2>Key Contributions</h2>
+    <div class="contributions-list">
+      <div class="contribution-item">Local multiplayer setup</div>
+      <div class="contribution-item">Movement system</div>
+      <div class="contribution-item">User interface</div>
+      <div class="contribution-item">Sounds and particle effects</div>
+    </div>
+  </div>
+
+  <!-- Credits -->
+  <div class="project-credits">
+    <h2>Credits</h2>
+    <div class="credits-list">
+      <div class="credit-item">
+        <strong>Wannes François</strong><br>
+        Game development
+      </div>
+      <div class="credit-item">
+        <strong>Senne Lenearts</strong><br>
+        Game development
+      </div>
+      <div class="credit-item">
+        <strong>Berten</strong><br>
+        Game development
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="project-actions">
+    <a class="btn" href="projects.html">← Back to projects</a>
   </div>
 </section>
 </main>
 <footer><div>Tibau Clarysse</div><div>Technical Game Designer</div></footer>
 <script src="js/script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const gallery = document.querySelector('.project-gallery');
+  if (gallery && gallery.querySelectorAll('.gallery-image').length > 1) {
+    setupGalleryCarousel(gallery);
+  }
+});
+
+function setupGalleryCarousel(gallery) {
+  const images = gallery.querySelectorAll('.gallery-image');
+  const counter = gallery.parentElement.querySelector('.gallery-counter');
+  const prevBtn = gallery.querySelector('.prev-btn');
+  const nextBtn = gallery.querySelector('.next-btn');
+  
+  let currentIndex = 0;
+
+  function updateDisplay() {
+    images.forEach((img, idx) => {
+      img.classList.remove('active', 'prev', 'next');
+      
+      if (idx === currentIndex) {
+        img.classList.add('active');
+      } else if (idx === currentIndex - 1 || (currentIndex === 0 && idx === images.length - 1)) {
+        img.classList.add('prev');
+      } else if (idx === currentIndex + 1 || (currentIndex === images.length - 1 && idx === 0)) {
+        img.classList.add('next');
+      }
+    });
+    
+    if (counter) {
+      counter.textContent = (currentIndex + 1) + ' / ' + images.length;
+    }
+    
+    if (prevBtn && nextBtn) {
+      prevBtn.disabled = false;
+      nextBtn.disabled = false;
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      updateDisplay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      updateDisplay();
+    });
+  }
+
+  updateDisplay();
+}
+</script>
 </body>
 </html>

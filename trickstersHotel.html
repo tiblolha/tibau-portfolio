@@ -20,40 +20,132 @@
         </nav>
     </header>
     <main>
-        <section class="page-hero">
-            <div class="eyebrow">Project</div>
-            <h1>Trickster's Hotel</h1>
-            <p class="lead"><b>Unsetteling horror game</b></p>
-            <p class="lead">
-                Visit the hotel, go to the rooms and knock on the doors.
-                <br>Created for the beginners jam halloween 2026.
-            </p>
-        </section>
-        <section class="container">
-            <div class="project-detail">
-                <div class="project-images">
-                    <img class="project-detail-image" src="images/Tricksters_Hotel.png" alt="Trickster's Hotel'">
-                    <img class="project-detail-image" src="images/Tricksters_Rankings.png" alt="Ranking">
+        <section class="project-container">
+            <!-- Header -->
+            <div class="project-header">
+                <div class="eyebrow">Project</div>
+                <h1>Trickster's Hotel</h1>
+                <div class="project-theme">Unsettling horror exploration game</div>
+            </div>
+
+            <!-- Main Content: Introduction + Gallery -->
+            <div class="project-main">
+                <div class="project-introduction">
+                    <h2>About the Project</h2>
+                    <p>Trickster's Hotel is an unsettling horror game created for the beginners jam halloween 2026. Players explore a mysterious hotel, visiting rooms and knocking on doors to hunt down ghosts across 5 floors, each with 6 rooms.</p>
+                    <p>The game combines exploration, mystery, and atmospheric horror to create an engaging experience for new game developers and players alike.</p>
+                    <p><b>Ranking:</b> 14th out of 44 games in the Halloween jam</p>
                 </div>
-                <div class="prose">
-                    <h2>About the project</h2>
-                    <p>
-                        This is a game where you go into a hotel and go room to room to hunt down ghosts. <br />
-                        5 floors, each floor having 6 rooms. <br />
-                        Created for the beginners jam halloween 2026.
-                    </p>
-                    <p>
-                        <b>Ranking:</b> 14th out of 44 games
-                    </p>
-                    <p><b>Credits</b>:</p>
-                    <ul><li><b>Stijn Naivin</b>: Created the background music</li></ul>
-                    <a class="btn2" href="https://tiblolha.itch.io/tricksters-hotel">→ Play my game!</a> <br/><br />
-                    <a class="btn" href="projects.html">← Back to projects</a><br/>
+
+                <div class="project-gallery-section">
+                    <div class="project-gallery">
+                        <button class="gallery-nav-btn prev-btn" aria-label="Previous image">←</button>
+                        <div class="gallery-container">
+                            <img src="images/Tricksters_Hotel.png" alt="Trickster's Hotel" class="gallery-image active">
+                            <img src="images/Tricksters_Rankings.png" alt="Ranking" class="gallery-image next">
+                        </div>
+                        <button class="gallery-nav-btn next-btn" aria-label="Next image">→</button>
+                    </div>
+                    <div class="gallery-counter">1 / 2</div>
                 </div>
+            </div>
+
+            <!-- Other Topics -->
+            <div class="project-topics">
+                <h2>Game Overview</h2>
+                <div class="topics-grid">
+                    <div class="topic-card">
+                        <h3>Exploration</h3>
+                        <p>Navigate through 5 floors of the mysterious hotel with 6 rooms per floor, each holding its own secrets and surprises.</p>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>Atmosphere</h3>
+                        <p>Carefully crafted atmosphere with original music and sound design to enhance the unsettling experience.</p>
+                    </div>
+
+                    <div class="topic-card">
+                        <h3>Game Jam</h3>
+                        <p>Created for the Halloween 2026 beginners jam with a focus on creating an accessible horror experience.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Credits -->
+            <div class="project-credits">
+                <h2>Credits</h2>
+                <div class="credits-list">
+                    <div class="credit-item">
+                        <strong>Stijn Naivin</strong><br>
+                        Background music
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="project-actions">
+                <a class="btn2" href="https://tiblolha.itch.io/tricksters-hotel">→ Play my game!</a>
+                <a class="btn" href="projects.html">← Back to projects</a>
             </div>
         </section>
     </main>
     <footer><div>Tibau Clarysse</div><div>Technical Game Designer</div></footer>
     <script src="js/script.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+  const gallery = document.querySelector('.project-gallery');
+  if (gallery && gallery.querySelectorAll('.gallery-image').length > 1) {
+    setupGalleryCarousel(gallery);
+  }
+});
+
+function setupGalleryCarousel(gallery) {
+  const images = gallery.querySelectorAll('.gallery-image');
+  const counter = gallery.parentElement.querySelector('.gallery-counter');
+  const prevBtn = gallery.querySelector('.prev-btn');
+  const nextBtn = gallery.querySelector('.next-btn');
+  
+  let currentIndex = 0;
+
+  function updateDisplay() {
+    images.forEach((img, idx) => {
+      img.classList.remove('active', 'prev', 'next');
+      
+      if (idx === currentIndex) {
+        img.classList.add('active');
+      } else if (idx === currentIndex - 1 || (currentIndex === 0 && idx === images.length - 1)) {
+        img.classList.add('prev');
+      } else if (idx === currentIndex + 1 || (currentIndex === images.length - 1 && idx === 0)) {
+        img.classList.add('next');
+      }
+    });
+    
+    if (counter) {
+      counter.textContent = (currentIndex + 1) + ' / ' + images.length;
+    }
+    
+    if (prevBtn && nextBtn) {
+      prevBtn.disabled = false;
+      nextBtn.disabled = false;
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      updateDisplay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      updateDisplay();
+    });
+  }
+
+  updateDisplay();
+}
+    </script>
 </body>
 </html>
